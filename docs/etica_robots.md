@@ -9,8 +9,6 @@
 
 - Este projeto adota princípios de coleta ética e responsável, alinhados à LGPD (Lei nº 13.709/2018). A coleta é realizada exclusivamente para fins acadêmicos relacionados à disciplina IMD1152 (Coleta e Raspagem de Dados) (UFRN), sem qualquer objetivo comercial. Não são coletados dados pessoais de usuários (nomes, e-mails, identificadores) (conforme a LGPD), apenas metadados públicos dos jogos (título, gênero, preço, tags). Todas as requisições utilizam um `User-Agent` acadêmico identificável e respeitam intervalos de taxa (`rate limiting`) para evitar sobrecarga nos servidores, garantindo uma relação colaborativa e transparente com as plataformas.
 
-TODO: Descrever princípios éticos adotados (coleta exclusivamente acadêmica, ausência de dados pessoais conforme LGPD, identificação via `User-Agent` da UFRN, controle de taxa de requisições).
-
 ---
 
 ## 2. Auditoria de `robots.txt` e ToS por Plataforma
@@ -83,8 +81,6 @@ Sitemap: 'https://itch.io/sitemap.xml'
 
 - A **Epic Games Store** foi propositalmente descartada do escopo deste projeto devido a restrições severas em seus Termos de Serviço e à presença de mecanismos anti-bot. O ToS da Epic proíbe expressamente o uso de "bot software or services to automate your use of Licensed Products" e "automated scripts to collect information from or otherwise interact with the Services". Além da proibição contratual, a plataforma implementa desafios técnicos (como CAPTCHAs e renderização via JavaScript) que inviabilizam a coleta automatizada sem contornar as proteções, mas isso violaria os princípios éticos e legais do projeto. Portanto, a exclusão da Epic é uma decisão de conformidade ética, priorizando o respeito aos termos de uso e a integridade técnica do ecossistema.
 
-TODO: Documentar as restrições encontradas nos Termos de Serviço da Epic Games e as proteções anti-bot identificadas, justificando o descarte proposital da plataforma como decisão ética de conformidade.
-
 ---
 
 ## 4. Política de Rate Limiting e `User-Agent`
@@ -98,5 +94,3 @@ TODO: Documentar as restrições encontradas nos Termos de Serviço da Epic Game
     - **Timeout e Retentativas:** O `REQUEST_TIMEOUT` é de 15 segundos. Em caso de falhas de rede ou bloqueios temporários, o cliente tenta até `MAX_RETRIES = 3` vezes com um `BACKOFF_FACTOR = 1.0` (espera exponencial entre as tentativas).
 
     - **Tratamento de HTTP 429 (Too Many Requests):** O `EthicalHTTPClient` utiliza a estratégia `Retry` da biblioteca `urllib3` com a flag `respect_retry_after_header=True`. Se um servidor retornar HTTP 429 (ou 500, 502, 503, 504), o cliente aguardará o tempo exato solicitado pelo servidor no cabeçalho Retry-After antes de tentar novamente, garantindo total respeito aos limites impostos.
-
-TODO: Registrar os valores definidos em `config/settings.py` e `collectors/utils.py` (atraso entre requisições, tratamento de HTTP 429 e `User-Agent` identificável).
