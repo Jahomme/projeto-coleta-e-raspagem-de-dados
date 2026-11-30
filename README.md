@@ -64,7 +64,7 @@ projeto-coleta-e-raspagem-de-dados/
 | **Vítor Costa** | `feat/roblox-gog-collector` | `collectors/roblox_gog_collector.py` | Coleta via APIs públicas da Roblox e catálogo JSON da GOG (`roblox_raw.json` e `gog_raw.json`) |
 | **Victor Emanuel** | `feat/itchio-scraping-etica` | `collectors/itchio_collector.py`, `docs/etica_robots.md` | Web Scraping HTML do Itch.io (`itchio_raw.csv`) e auditoria ética de todas as plataformas |
 | **Fábio Félix** | `feat/processing-etl` | `notebooks/01_limpeza_unificacao.ipynb`, `processing/genre_mapping.json` | Limpeza, tratamento de nulos/duplicados/outliers e unificação em `data/processed/games_unificado.csv` |
-| **Kauê Rebouças** | `feat/analysis-docs` | `analysis/generate_charts.py`, `docs/ata_reuniao.md`, `docs/relatorio_tecnico.md`, `README.md` | Visualizações em `docs/figures/`, documentação técnica e apresentação final |
+| **Kauê Rebouças** | `feat/analysis-docs` | `analysis/generate_charts.py`, `docs/ata_reuniao.md`, `docs/relatorio_tecnico.md`, `README.md` | Visualizações em `docs/figures/`, documentação técnica e slides apresentação final |
 
 ---
 
