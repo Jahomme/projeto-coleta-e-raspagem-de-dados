@@ -17,9 +17,9 @@
 - **URL verificada:** 'https://store.steampowered.com/robots.txt'
 (robots.txt do SteamSpy indisponível)
 - **Diretivas `robots.txt` relevantes:**
-User-Agent: *
-Disallow: /share/
-Disallow: /news/externalpost/
+    - User-Agent: *
+    - Disallow: /share/
+    - Disallow: /news/externalpost/
 Disallow: /account/emailoptout/?*token=
 Disallow: /account/notificationsettings/?*token=
 Disallow: /login/?*guestpasskey=
