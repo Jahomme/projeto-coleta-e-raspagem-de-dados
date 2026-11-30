@@ -1,13 +1,13 @@
 # Auditoria Ética, `robots.txt` e Termos de Serviço (ToS)
 
 > **Responsável:** Victor Emanuel Oliveira Silva  
-> **Status:** Tamo caminhando
+> **Status:** Quase Concluído (Faltando organização e Plataformas)
 
 ---
 
 ## 1. Visão Geral Ética e LGPD
 
-- 
+- Este projeto adota princípios de coleta ética e responsável, alinhados à LGPD (Lei nº 13.709/2018). A coleta é realizada exclusivamente para fins acadêmicos relacionados à disciplina IMD1152 (Coleta e Raspagem de Dados) (UFRN), sem qualquer objetivo comercial. Não são coletados dados pessoais de usuários (nomes, e-mails, identificadores) (conforme a LGPD), apenas metadados públicos dos jogos (título, gênero, preço, tags). Todas as requisições utilizam um User-Agent acadêmico identificável e respeitam intervalos de taxa (rate limiting) para evitar sobrecarga nos servidores, garantindo uma relação colaborativa e transparente com as plataformas.
 
 TODO: Descrever princípios éticos adotados (coleta exclusivamente acadêmica, ausência de dados pessoais conforme LGPD, identificação via `User-Agent` da UFRN, controle de taxa de requisições).
 
@@ -75,16 +75,28 @@ Disallow: /register-for-purchase/
 Disallow: /email-feedback/
 Sitemap: 'https://itch.io/sitemap.xml'
 
-- **Método adotado (Web Scraping HTML em rotas permitidas):** TODO
+- **Método adotado (Web Scraping HTML em rotas permitidas):** O robots.txt do Itch.io bloqueia rotas sensíveis como /search, /checkout/ e /game/download/. A coleta restringe-se às rotas públicas de listagem (como /games/genre-* e /games/tag-*), que são permitidas. O scraping é feito com BeautifulSoup em no máximo 5 páginas por caminho para evitar sobrecarga. O scraper utiliza a classe EthicalHTTPClient, garantindo que o tráfego seja identificável e espaçado, respeitando o uso aceitável do serviço.
 
 ---
 
 ## 3. Justificativa Ética de Exclusão da Epic Games Store
 
-- TODO: Documentar as restrições encontradas nos Termos de Serviço da Epic Games e as proteções anti-bot identificadas, justificando o descarte proposital da plataforma como decisão ética de conformidade.
+- A Epic Games Store foi propositalmente descartada do escopo deste projeto devido a restrições severas em seus Termos de Serviço e à presença de mecanismos anti-bot. O ToS da Epic proíbe expressamente o uso de "bot software or services to automate your use of Licensed Products" e "automated scripts to collect information from or otherwise interact with the Services". Além da proibição contratual, a plataforma implementa desafios técnicos (como CAPTCHAs e renderização via JavaScript) que inviabilizam a coleta automatizada sem contornar as proteções, mas isso violaria os princípios éticos e legais do projeto. Portanto, a exclusão da Epic é uma decisão de conformidade ética, priorizando o respeito aos termos de uso e a integridade técnica do ecossistema.
+
+TODO: Documentar as restrições encontradas nos Termos de Serviço da Epic Games e as proteções anti-bot identificadas, justificando o descarte proposital da plataforma como decisão ética de conformidade.
 
 ---
 
 ## 4. Política de Rate Limiting e `User-Agent`
 
-- TODO: Registrar os valores definidos em `config/settings.py` e `collectors/utils.py` (atraso entre requisições, tratamento de HTTP 429 e `User-Agent` identificável).
+- A política de Rate Limiting e identificação é implementada pela classe EthicalHTTPClient (collectors/utils.py) e parametrizada em config/settings.py:
+
+ - User-Agent Acadêmico: Configurado como IMD1152-GameGenres-UFRN/1.0 (Academic Research IMD/UFRN; https://github.com/SEU-USUARIO/projeto-coleta-e-raspagem-de-dados; contato-equipe@ufrn.edu.br). Isso permite que os administradores dos sites identifiquem a origem acadêmica do tráfego;
+
+ - RATE_LIMIT_SECONDS: Definido como 1.5. O cliente aplica um atraso (sleep) para garantir um intervalo mínimo de 1,5 segundos entre requisições consecutivas, evitando sobrecarga.
+
+ - Timeout e Retentativas: O REQUEST_TIMEOUT é de 15 segundos. Em caso de falhas de rede ou bloqueios temporários, o cliente tenta até MAX_RETRIES = 3 vezes com um BACKOFF_FACTOR = 1.0 (espera exponencial entre as tentativas).
+
+ - Tratamento de HTTP 429 (Too Many Requests): O EthicalHTTPClient utiliza a estratégia Retry da biblioteca urllib3 com a flag respect_retry_after_header=True. Se um servidor retornar HTTP 429 (ou 500, 502, 503, 504), o cliente aguardará o tempo exato solicitado pelo servidor no cabeçalho Retry-After antes de tentar novamente, garantindo total respeito aos limites impostos.
+
+TODO: Registrar os valores definidos em `config/settings.py` e `collectors/utils.py` (atraso entre requisições, tratamento de HTTP 429 e `User-Agent` identificável).
