@@ -58,13 +58,13 @@ projeto-coleta-e-raspagem-de-dados/
 
 ## Divisão de Tarefas e Branches (Trabalho Paralelo)
 
-| Integrante       | Branch sugerida              | Arquivos sob responsabilidade                                                                  | Escopo principal                                                                                      |
-| :--------------- | :--------------------------- | :--------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------- |
-| **Integrante 1** | `feat/steam-collector`       | `collectors/utils.py`, `collectors/steam_collector.py`                                         | Base HTTP ética compartilhada e coleta Steam / SteamSpy (`data/raw/steam_raw.json`)                   |
-| **Integrante 2** | `feat/roblox-gog-collector`  | `collectors/roblox_gog_collector.py`                                                           | Coleta via APIs públicas da Roblox e catálogo JSON da GOG (`roblox_raw.json` e `gog_raw.json`)        |
-| **Integrante 3** | `feat/itchio-scraping-etica` | `collectors/itchio_collector.py`, `docs/etica_robots.md`                                       | Web Scraping HTML do Itch.io (`itchio_raw.csv`) e auditoria ética de todas as plataformas             |
-| **Integrante 4** | `feat/processing-etl`        | `notebooks/01_limpeza_unificacao.ipynb`, `processing/genre_mapping.json`                       | Limpeza, tratamento de nulos/duplicados/outliers e unificação em `data/processed/games_unificado.csv` |
-| **Integrante 5** | `feat/analysis-docs`         | `analysis/generate_charts.py`, `docs/ata_reuniao.md`, `docs/relatorio_tecnico.md`, `README.md` | Visualizações em `docs/figures/`, documentação técnica e apresentação final                           |
+| Integrante | Branch sugerida | Arquivos sob responsabilidade | Escopo principal |
+| :--- | :--- | :--- | :--- |
+| **Jadilson Igor** | `feat/steam-collector` | `collectors/utils.py`, `collectors/steam_collector.py` | Base HTTP ética compartilhada e coleta Steam / SteamSpy (`data/raw/steam_raw.json`) |
+| **Vítor Costa** | `feat/roblox-gog-collector` | `collectors/roblox_gog_collector.py` | Coleta via APIs públicas da Roblox e catálogo JSON da GOG (`roblox_raw.json` e `gog_raw.json`) |
+| **Victor Emanuel** | `feat/itchio-scraping-etica` | `collectors/itchio_collector.py`, `docs/etica_robots.md` | Web Scraping HTML do Itch.io (`itchio_raw.csv`) e auditoria ética de todas as plataformas |
+| **Fábio Félix** | `feat/processing-etl` | `notebooks/01_limpeza_unificacao.ipynb`, `processing/genre_mapping.json` | Limpeza, tratamento de nulos/duplicados/outliers e unificação em `data/processed/games_unificado.csv` |
+| **Kauê Rebouças** | `feat/analysis-docs` | `analysis/generate_charts.py`, `docs/ata_reuniao.md`, `docs/relatorio_tecnico.md`, `README.md` | Visualizações em `docs/figures/`, documentação técnica e apresentação final |
 
 ---
 
@@ -118,15 +118,15 @@ python -m analysis.generate_charts
 
 Consulta os rankings e detalhes do SteamSpy (`genre`, `tags`, `ccu`, `owners`, tempo de jogo e avaliações) e a API pública da Steam (`live_player_count`), salvando o resultado em `data/raw/steam_raw.json`.
 
-| Flag              | Valores / Tipo                                                             | Padrão                         | Descrição                                                                                                                              |
-| :---------------- | :------------------------------------------------------------------------- | :----------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| `--sample`        | booleana (sem valor)                                                       | `False`                        | Modo de teste rápido: coleta apenas `10` jogos.                                                                                        |
-| `--limit`         | `int`                                                                      | `100` (ou `10` com `--sample`) | Quantidade máxima de jogos únicos a enriquecer e salvar.                                                                               |
-| `--modes`         | `top100in2weeks`, `top100forever`, `top100owned`, `all` (aceita 1 ou mais) | `top100in2weeks top100forever` | Rankings/listas do SteamSpy consultados para descoberta de jogos.                                                                      |
-| `--skip-live-ccu` | booleana (sem valor)                                                       | `False`                        | Pula a consulta em tempo real ao endpoint `GetNumberOfCurrentPlayers` da Steam (coleta mais rápida usando apenas o `ccu` do SteamSpy). |
-| `--rate-limit`    | `float` (segundos)                                                         | `1.5`                          | Intervalo mínimo em segundos entre requisições HTTP consecutivas.                                                                      |
-| `--output`        | `str` (nome do arquivo)                                                    | `steam_raw.json`               | Nome do arquivo JSON gerado dentro de `data/raw/`.                                                                                     |
-| `-h`, `--help`    | —                                                                          | —                              | Exibe a ajuda completa das opções no terminal.                                                                                         |
+| Flag | Valores / Tipo | Padrão | Descrição |
+| :--- | :--- | :--- | :--- |
+| `--sample` | booleana (sem valor) | `False` | Modo de teste rápido: coleta apenas `10` jogos. |
+| `--limit` | `int` | `100` (ou `10` com `--sample`) | Quantidade máxima de jogos únicos a enriquecer e salvar. |
+| `--modes` | `top100in2weeks`, `top100forever`, `top100owned`, `all` (aceita 1 ou mais) | `top100in2weeks top100forever` | Rankings/listas do SteamSpy consultados para descoberta de jogos. |
+| `--skip-live-ccu` | booleana (sem valor) | `False` | Pula a consulta em tempo real ao endpoint `GetNumberOfCurrentPlayers` da Steam (coleta mais rápida usando apenas o `ccu` do SteamSpy). |
+| `--rate-limit` | `float` (segundos) | `1.5` | Intervalo mínimo em segundos entre requisições HTTP consecutivas. |
+| `--output` | `str` (nome do arquivo) | `steam_raw.json` | Nome do arquivo JSON gerado dentro de `data/raw/`. |
+| `-h`, `--help` | — | — | Exibe a ajuda completa das opções no terminal. |
 
 **Exemplos de uso:**
 
@@ -150,12 +150,12 @@ python -m collectors.steam_collector --limit 200 --skip-live-ccu
 
 Consome a Explore API e a Games API pública da **Roblox** (salvando em `data/raw/roblox_raw.json`) e o catálogo JSON paginado da **GOG** (48 produtos por página, salvando em `data/raw/gog_raw.json`).
 
-| Flag                 | Valores / Tipo    | Padrão              | Descrição                                                                    |
-| :------------------- | :---------------- | :------------------ | :--------------------------------------------------------------------------- |
-| `--only`             | `roblox` ou `gog` | `None` (ambas)      | Restringe a coleta a apenas uma das duas plataformas.                        |
-| `--max-roblox-games` | `int`             | `None` (sem limite) | Quantidade máxima de jogos únicos (universos) coletados na Roblox.           |
-| `--max-gog-pages`    | `int`             | `None` (todas)      | Quantidade máxima de páginas coletadas do catálogo da GOG (48 jogos/página). |
-| `-h`, `--help`       | —                 | —                   | Exibe a ajuda completa das opções no terminal.                               |
+| Flag | Valores / Tipo | Padrão | Descrição |
+| :--- | :--- | :--- | :--- |
+| `--only` | `roblox` ou `gog` | `None` (ambas) | Restringe a coleta a apenas uma das duas plataformas. |
+| `--max-roblox-games` | `int` | `None` (sem limite) | Quantidade máxima de jogos únicos (universos) coletados na Roblox. |
+| `--max-gog-pages` | `int` | `None` (todas) | Quantidade máxima de páginas coletadas do catálogo da GOG (48 jogos/página). |
+| `-h`, `--help` | — | — | Exibe a ajuda completa das opções no terminal. |
 
 **Exemplos de uso:**
 

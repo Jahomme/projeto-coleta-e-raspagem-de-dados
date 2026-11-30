@@ -15,7 +15,7 @@ GENRE_MAPPING_PATH: Path = BASE_DIR / "processing" / "genre_mapping.json"
 PROJECT_NAME: str = "IMD1152-GameGenres-UFRN"
 PROJECT_VERSION: str = "1.0"
 CONTACT_INFO: str = (
-    "https://github.com/SEU-USUARIO/projeto-coleta-e-raspagem-de-dados; "
+    "https://github.com/Jahomme/projeto-coleta-e-raspagem-de-dados; "
     "contato-equipe@ufrn.edu.br"
 )
 USER_AGENT: str = (

@@ -3,7 +3,7 @@
 **Disciplina:** IMD1152 – Coleta e Raspagem de Dados (IMD / UFRN)  
 **Docente:** Profa. Dra. Francimaria Nascimento  
 **Projeto:** Mapeamento Multiplataforma de Gêneros e Subgêneros de Jogos Digitais  
-**Responsável pela Documentação:** Kauê Rebouças 
+**Documentos:** https://drive.google.com/drive/folders/1frHKnbDw6wpGj_3xM11QMm7Ndlvlj8-u?usp=sharing
 
 ---
 

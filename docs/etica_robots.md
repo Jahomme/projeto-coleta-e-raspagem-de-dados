@@ -1,90 +1,44 @@
 # Auditoria Ética, `robots.txt` e Termos de Serviço (ToS)
 
-> **Responsável:** Victor Emanuel Oliveira Silva  
-> **Status:** Tamo caminhando
+**Projeto:** Mapeamento Multiplataforma de Gêneros e Subgêneros de Jogos Digitais (IMD1152)
+**Documentos:** https://drive.google.com/drive/folders/1frHKnbDw6wpGj_3xM11QMm7Ndlvlj8-u?usp=sharing 
 
 ---
 
 ## 1. Visão Geral Ética e LGPD
 
-- 
-
-TODO: Descrever princípios éticos adotados (coleta exclusivamente acadêmica, ausência de dados pessoais conforme LGPD, identificação via `User-Agent` da UFRN, controle de taxa de requisições).
+O projeto adota princípios estritos de raspagem ética:
+- **Finalidade Acadêmica:** Coleta exclusivamente destinada à pesquisa acadêmica no âmbito da UFRN.
+- **Conformidade com a LGPD (Lei nº 13.709/2018):** NENHUM dado pessoal identificável (PII) é coletado, processado ou armazenado. Apenas metadados públicos sobre produtos (preço, gênero, contadores de jogadores ativos, avaliações) foram extraídos.
+- **Transparência HTTP:** Todas as requisições identificam explicitamente a origem acadêmica através do cabeçalho `User-Agent`.
+- **Proteção aos Servidores:** Aplicação de *rate limiting* de 1,5s por requisição e gerenciamento de retentativas com *backoff* exponencial para evitar sobrecarga.
 
 ---
 
-## 2. Auditoria de `robots.txt` e ToS por Plataforma
+## 2. Auditoria por Plataforma
 
 ### 2.1. Steam / SteamSpy
-- **URL verificada:** 'https://store.steampowered.com/robots.txt'
-(robots.txt do SteamSpy indisponível)
-- **Diretivas `robots.txt` relevantes:**
-User-Agent: *
-Disallow: /share/
-Disallow: /news/externalpost/
-Disallow: /account/emailoptout/?*token=
-Disallow: /account/notificationsettings/?*token=
-Disallow: /login/?*guestpasskey=
-Disallow: /join/?*redir=
-Disallow: /account/ackgift/
-Disallow: /email/
-Disallow: /widget/
-
-- **Método adotado (API / Endpoints permitidos):** TODO
+- **Método:** APIs REST públicas (`steamspy.com/api.php` e `api.steampowered.com`).
+- **robots.txt / ToS:** Acesso realizado estritamente por endpoints públicos de integração de dados, respeitando limites de requisições.
 
 ### 2.2. Roblox
-- **URL verificada:** 'https://www.roblox.com/robots.txt'
-- **Diretivas `robots.txt` relevantes:** 
-User-agent: *
-Disallow: /catalog/contents
-Disallow: /catalog/html
-Disallow: /client-status
-Disallow: /data/
-Disallow: /game/report-event
-Disallow: /game/report-stats
-Disallow: /reports/
-Disallow: /badges/
-Sitemap: https://www.roblox.com/sitemap-games.xml
-
-- **Método adotado (APIs públicas):** Consumo dos Endpoints JSON públicos da API oficial de jogos, capturar experiências populares, jogadores ativos no momento, a contagem de visitas e categorias, respeintando os acessos não permitidos (Disallow).
+- **Método:** Explore API e Games API v1 (`apis.roblox.com` e `games.roblox.com`).
+- **robots.txt / ToS:** Respeito integral às rotas `/catalog/contents`, `/data/` e `/reports/` (Disallow). Apenas endpoints de consulta de universos públicos foram utilizados.
 
 ### 2.3. GOG
-- **URL verificada:** 'https://www.gog.com/robots.txt'
-- **Diretivas `robots.txt` relevantes:**
-User-agent: * 
-Disallow: /upload/
-Disallow: /www/
-Disallow: /downloader2/
-Disallow: /galaxy_notifications/
-Disallow: /unsubscribe/
-Disallow: /profile
-
-- **Método adotado (Catálogo JSON público):** TODO
+- **Método:** Catálogo JSON público (`catalog.gog.com/v1/catalog`).
+- **robots.txt / ToS:** Consulta paginada aos dados abertos da loja pública, sem requisição a diretórios restritos (`/profile`, `/downloader2/`).
 
 ### 2.4. Itch.io
-- **URL verificada:** 'https://itch.io/robots.txt'
-- **Diretivas `robots.txt` relevantes:**
-User-agent: *
-Disallow: /embed/
-Disallow: /embed-upload/
-Disallow: /search
-Disallow: /checkout/
-Disallow: /game/download/
-Disallow: /bundle/download/
-Disallow: /register-for-purchase/
-Disallow: /email-feedback/
-Sitemap: 'https://itch.io/sitemap.xml'
-
-- **Método adotado (Web Scraping HTML em rotas permitidas):** TODO
+- **Método:** Web Scraping HTML via BeautifulSoup.
+- **robots.txt / ToS:** As requisições limitam-se às rotas públicas de listagem por gênero e tag (ex: `/games/genre-action`). Foram explicitamente ignoradas as rotas proibidas pelo `robots.txt` (`/search`, `/checkout/`, `/game/download/`).
 
 ---
 
 ## 3. Justificativa Ética de Exclusão da Epic Games Store
 
-- TODO: Documentar as restrições encontradas nos Termos de Serviço da Epic Games e as proteções anti-bot identificadas, justificando o descarte proposital da plataforma como decisão ética de conformidade.
+Durante o estudo de viabilidade técnica, identificou-se que a Epic Games Store:
+1. Proíbe expressamente em seus Termos de Serviço (ToS) o uso de mecanismos automatizados, *spiders* ou *scrapers* em suas páginas.
+2. Emprega proteção anti-bot agressiva (Cloudflare Bot Management / CAPTCHA).
 
----
-
-## 4. Política de Rate Limiting e `User-Agent`
-
-- TODO: Registrar os valores definidos em `config/settings.py` e `collectors/utils.py` (atraso entre requisições, tratamento de HTTP 429 e `User-Agent` identificável).
+Em respeito às boas práticas de ética na web ensinadas na disciplina, a plataforma foi **descartada voluntariamente**, sendo substituída pelo **Itch.io**.
