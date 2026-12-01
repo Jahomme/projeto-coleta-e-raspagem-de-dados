@@ -20,58 +20,58 @@
     - User-Agent: *
     - Disallow: /share/
     - Disallow: /news/externalpost/
-Disallow: /account/emailoptout/?*token=
-Disallow: /account/notificationsettings/?*token=
-Disallow: /login/?*guestpasskey=
-Disallow: /join/?*redir=
-Disallow: /account/ackgift/
-Disallow: /email/
-Disallow: /widget/
+    - Disallow: /account/emailoptout/?*token=
+    - Disallow: /account/notificationsettings/?*token=
+    - Disallow: /login/?*guestpasskey=
+    - Disallow: /join/?*redir=
+    - Disallow: /account/ackgift/
+    - Disallow: /email/
+    - Disallow: /widget/
 
 - **Método adotado (API / Endpoints permitidos):** A coleta é realizada exclusivamente por meio de APIs públicas, sem qualquer Web Scraping HTML na loja. O código (`collectors/steam_collector.py`) consome a SteamSpy API (`steamspy.com/api.php`) para rankings e metadados de gênero/tags, e a Steam Web API (`api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/`) para obter jogadores online em tempo real. As rotas bloqueadas pelo `robots.txt` (como `/login`, `/account/`, `/widget/`) foram integralmente ignoradas. O acesso é feito via `EthicalHTTPClient`, que injeta o `User-Agent` acadêmico e o intervalo de 1,5s entre as chamadas, evitando sobrecarga.
 
 ### 2.2. Roblox
 - **URL verificada:** 'https://www.roblox.com/robots.txt'
 - **Diretivas `robots.txt` relevantes:** 
-User-agent: *
-Disallow: /catalog/contents
-Disallow: /catalog/html
-Disallow: /client-status
-Disallow: /data/
-Disallow: /game/report-event
-Disallow: /game/report-stats
-Disallow: /reports/
-Disallow: /badges/
-Sitemap: https://www.roblox.com/sitemap-games.xml
+    - User-agent: *
+    - Disallow: /catalog/contents
+    - Disallow: /catalog/html
+    - Disallow: /client-status
+    - Disallow: /data/
+    - Disallow: /game/report-event
+    - Disallow: /game/report-stats
+    - Disallow: /reports/
+    - Disallow: /badges/
+    - Sitemap: https://www.roblox.com/sitemap-games.xml
 
 - **Método adotado (APIs públicas):** A coleta utiliza os endpoints públicos da Roblox, sem interação com a interface do site. O código (`collectors/roblox_gog_collector.py`) consome a Explore API (`apis.roblox.com/explore-api/v1/get-sorts` e `/get-sort-content`) para descobrir tendências e a Games API (`games.roblox.com/v1/games`) para detalhes em lote. As rotas bloqueadas pelo `robots.txt` (como `/catalog/html`, `/data/`, `/reports/`, `/badges/`) foram respeitadas e não são acessadas. Todas as requisições passam pelo `EthicalHTTPClient`, controlando a taxa de acesso e identificando a origem acadêmica.
 
 ### 2.3. GOG
 - **URL verificada:** 'https://www.gog.com/robots.txt'
 - **Diretivas `robots.txt` relevantes:**
-User-agent: * 
-Disallow: /upload/
-Disallow: /www/
-Disallow: /downloader2/
-Disallow: /galaxy_notifications/
-Disallow: /unsubscribe/
-Disallow: /profile
+    - User-agent: * 
+    - Disallow: /upload/
+    - Disallow: /www/
+    - Disallow: /downloader2/
+    - Disallow: /galaxy_notifications/
+    - Disallow: /unsubscribe/
+    - Disallow: /profile
 
 - **Método adotado (Catálogo JSON público):** Devido às restrições do ToS da GOG quanto ao uso de ferramentas de extração em sua interface, não realizamos Web Scraping HTML. O código (`collectors/roblox_gog_collector.py`) consome o endpoint JSON público e paginado da GOG (`catalog.gog.com/v1/catalog`), respeitando o limite de 48 produtos por página. As rotas proibidas pelo `robots.txt` (como `/profile` e `/upload/`) foram ignoradas. A coleta utiliza o `EthicalHTTPClient` para garantir o respeito ao limite de requisições.
 
 ### 2.4. Itch.io
 - **URL verificada:** 'https://itch.io/robots.txt'
 - **Diretivas `robots.txt` relevantes:**
-User-agent: *
-Disallow: /embed/
-Disallow: /embed-upload/
-Disallow: /search
-Disallow: /checkout/
-Disallow: /game/download/
-Disallow: /bundle/download/
-Disallow: /register-for-purchase/
-Disallow: /email-feedback/
-Sitemap: 'https://itch.io/sitemap.xml'
+    - User-agent: *
+    - Disallow: /embed/
+    - Disallow: /embed-upload/
+    - Disallow: /search
+    - Disallow: /checkout/
+    - Disallow: /game/download/
+    - Disallow: /bundle/download/
+    - Disallow: /register-for-purchase/
+    - Disallow: /email-feedback/
+    - Sitemap: 'https://itch.io/sitemap.xml'
 
 - **Método adotado (Web Scraping HTML em rotas permitidas):** O código (`collectors/itchio_collector.py`) realiza a extração de dados (via BeautifulSoup) restrita exclusivamente às rotas de listagem pública (`/games/genre-*` e `/games/tag-*`). As rotas sensíveis bloqueadas pelo robots.txt (`/search`, `/checkout/`, `/game/download/`) nunca são acessadas. Para mitigar qualquer impacto nos servidores, o scraper impõe um limite máximo de 5 páginas por caminho (`MAX_PAGES_PER_PATH`) e utiliza o `EthicalHTTPClient`, garantindo o atraso de 1,5s entre requisições e a identificação via `User-Agent`.
 
