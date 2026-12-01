@@ -1,7 +1,7 @@
 # Auditoria Ética, `robots.txt` e Termos de Serviço (ToS)
 
 > **Responsável:** Victor Emanuel Oliveira Silva  
-> **Status:** Quase Concluído (Faltando Organização)
+> **Status:** Concluído
 
 ---
 
