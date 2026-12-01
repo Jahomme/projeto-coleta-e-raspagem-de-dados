@@ -16,7 +16,7 @@ PROJECT_NAME: str = "IMD1152-GameGenres-UFRN"
 PROJECT_VERSION: str = "1.0"
 CONTACT_INFO: str = (
     "https://github.com/Jahomme/projeto-coleta-e-raspagem-de-dados; "
-    "contato-equipe@ufrn.edu.br"
+    "jadilson.igor.018@ufrn.edu.br"
 )
 USER_AGENT: str = (
     f"{PROJECT_NAME}/{PROJECT_VERSION} "
